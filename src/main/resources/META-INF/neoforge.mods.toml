@@ -1,32 +1,30 @@
 modLoader="javafml"
-loaderVersion="[31,)"
-issueTrackerURL="https://github.com/QbDesu/Proxies/issues"
+loaderVersion="[4,)"
 license="Unlicense"
+issueTrackerURL="https://github.com/ModdingPlus/Proxies/issues"
 
 [[mods]]
 modId="proxies"
-version="${file.jarVersion}"
+# NOTE: keep in sync with mod_version in gradle.properties
+version="1.0.0"
 displayName="Proxies"
-updateJSONURL="https://gist.githubusercontent.com/QbDesu/134ab0df3a1580f6df6dc55383d58eae/raw/proxies_update.json"
 displayURL="https://www.curseforge.com/minecraft/mc-mods/proxies"
-logoFile="proxies.png"
 credits="Thanks to the Forge Team, the Forge Discord Channel, and the MMD Discord Channel."
-
 authors="Qb"
 description='''
 A mod that provides passive blocks that provide access to target blocks' inventories.
 '''
 
 [[dependencies.proxies]]
-    modId="forge"
-    mandatory=true
-    versionRange="[35,)"
+    modId="neoforge"
+    type="required"
+    versionRange="[21.1.169,)"
     ordering="NONE"
     side="BOTH"
 
 [[dependencies.proxies]]
     modId="minecraft"
-    mandatory=true
-    versionRange="[1.16.2,1.17)"
+    type="required"
+    versionRange="[1.21.1,1.22)"
     ordering="NONE"
     side="BOTH"
