@@ -20,6 +20,28 @@ sourceSets.main.resources {
     srcDir 'src/generated/resources'
 }
 
+repositories {
+    maven {
+        name = 'CurseMaven'
+        url = 'https://cursemaven.com'
+        content {
+            includeGroup 'curse.maven'
+        }
+    }
+}
+
+dependencies {
+    // Dev-runtime test mods for the fluid/energy proxies, not shipped.
+    // Pipez: dead simple item/fluid/energy pipes (wrench toggles extract).
+    // Powah: simple FE endpoints (creative energy cell, cables, batteries).
+    // Fluid endpoints come from vanilla cauldrons (NeoForge exposes a
+    // fluid handler on them), so no tank mod is needed.
+    runtimeOnly 'curse.maven:pipez-443900:8351631'
+    runtimeOnly 'curse.maven:powah-rearchitected-633483:8011715'
+    runtimeOnly 'curse.maven:cloth-config-348521:5729127'
+    runtimeOnly 'curse.maven:guideme-1173950:8129788'
+}
+
 neoForge {
     version = neoforge_version
 
