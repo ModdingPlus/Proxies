@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_sided_proxy": {
+      "conditions": {
+        "items": [
+          {
+            "items": "proxies:sided_fluid_proxy"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "proxies:nullsided_fluid_proxy"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_sided_proxy"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "proxies:nullsided_fluid_proxy"
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_junction": {
+      "conditions": {
+        "items": [
+          {
+            "items": "proxies:junction_fluid_proxy"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "proxies:sided_junction_fluid_proxy_to_regular"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_junction"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "proxies:sided_junction_fluid_proxy_to_regular"
+    ]
+  }
+}

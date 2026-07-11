@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "group": "proxies:item_proxy",
+  "key": {
+    "#": {
+      "tag": "minecraft:planks"
+    },
+    "F": {
+      "tag": "minecraft:fences"
+    },
+    "H": {
+      "item": "minecraft:hopper"
+    }
+  },
+  "pattern": [
+    "#F#",
+    "FHF",
+    "#F#"
+  ],
+  "result": {
+    "count": 3,
+    "id": "proxies:item_proxy"
+  }
+}

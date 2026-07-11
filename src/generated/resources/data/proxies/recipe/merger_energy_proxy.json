@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "group": "proxies:merger_energy_proxy",
+  "key": {
+    "#": {
+      "tag": "minecraft:planks"
+    },
+    "F": {
+      "tag": "minecraft:fences"
+    },
+    "G": {
+      "tag": "c:ingots/gold"
+    }
+  },
+  "pattern": [
+    "#F#",
+    "G G",
+    "#F#"
+  ],
+  "result": {
+    "count": 3,
+    "id": "proxies:merger_energy_proxy"
+  }
+}

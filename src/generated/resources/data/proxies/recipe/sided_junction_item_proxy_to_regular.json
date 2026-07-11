@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "group": "proxies:junction_item_proxy",
+  "ingredients": [
+    {
+      "item": "proxies:sided_junction_item_proxy"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "proxies:junction_item_proxy"
+  }
+}

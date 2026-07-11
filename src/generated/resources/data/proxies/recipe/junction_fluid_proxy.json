@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "group": "proxies:junction_fluid_proxy",
+  "key": {
+    "#": {
+      "tag": "minecraft:planks"
+    },
+    "B": {
+      "item": "minecraft:bucket"
+    }
+  },
+  "pattern": [
+    "#B#",
+    "B B",
+    "#B#"
+  ],
+  "result": {
+    "count": 6,
+    "id": "proxies:junction_fluid_proxy"
+  }
+}

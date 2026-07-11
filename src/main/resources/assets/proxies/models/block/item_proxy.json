@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/cube_bottom_top",
-  "textures": {
-    "side": "proxies:block/item_proxy_side",
-    "bottom": "proxies:block/item_proxy_bottom",
-    "top": "proxies:block/item_proxy_top"
-  }
-}

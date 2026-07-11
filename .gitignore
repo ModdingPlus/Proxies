@@ -28,4 +28,4 @@ run
 forge*changelog.txt
 
 # DataGen
-src/generated
+src/generated/resources/.cache

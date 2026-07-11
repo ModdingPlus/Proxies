@@ -7,8 +7,19 @@ import moe.qbyte.proxies.common.items.ModCreativeTabs;
 import moe.qbyte.proxies.common.items.ModItems;
 import moe.qbyte.proxies.common.menus.ModMenus;
 import moe.qbyte.proxies.configuration.ServerConfiguration;
+import moe.qbyte.proxies.data.ModBlockStatesProvider;
+import moe.qbyte.proxies.data.ModBlockTagsProvider;
+import moe.qbyte.proxies.data.ModItemModelProvider;
+import moe.qbyte.proxies.data.ModItemTagsProvider;
+import moe.qbyte.proxies.data.ModRecipeProvider;
+import moe.qbyte.proxies.data.loot.ModBlockLootTables;
 import net.minecraft.core.Direction;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.data.DataGenerator;
+import net.minecraft.data.PackOutput;
+import net.minecraft.data.loot.LootTableProvider;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
@@ -16,7 +27,12 @@ import net.neoforged.fml.config.ModConfig;
 import net.neoforged.neoforge.capabilities.BlockCapability;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
+import net.neoforged.neoforge.common.data.ExistingFileHelper;
+import net.neoforged.neoforge.data.event.GatherDataEvent;
 
+import java.util.List;
+import java.util.Set;
+import java.util.concurrent.CompletableFuture;
 import java.util.function.Supplier;
 
 @Mod(Proxies.MODID)
@@ -33,6 +49,24 @@ public class Proxies {
         ModMenus.MENUS.register(modBus);
 
         modBus.addListener(this::registerCapabilities);
+        modBus.addListener(this::dataGen);
+    }
+
+    private void dataGen(GatherDataEvent event) {
+        DataGenerator generator = event.getGenerator();
+        PackOutput packOutput = generator.getPackOutput();
+        CompletableFuture<HolderLookup.Provider> lookupProvider = event.getLookupProvider();
+        ExistingFileHelper existingFileHelper = event.getExistingFileHelper();
+
+        generator.addProvider(event.includeServer(), new ModRecipeProvider(packOutput, lookupProvider));
+        ModBlockTagsProvider blockTagsProvider = new ModBlockTagsProvider(packOutput, lookupProvider, existingFileHelper);
+        generator.addProvider(event.includeServer(), blockTagsProvider);
+        generator.addProvider(event.includeServer(), new ModItemTagsProvider(packOutput, lookupProvider, blockTagsProvider.contentsGetter(), existingFileHelper));
+        generator.addProvider(event.includeServer(), new LootTableProvider(packOutput, Set.of(),
+                List.of(new LootTableProvider.SubProviderEntry(ModBlockLootTables::new, LootContextParamSets.BLOCK)), lookupProvider));
+
+        generator.addProvider(event.includeClient(), new ModBlockStatesProvider(packOutput, existingFileHelper));
+        generator.addProvider(event.includeClient(), new ModItemModelProvider(packOutput, existingFileHelper));
     }
 
     private void registerCapabilities(RegisterCapabilitiesEvent event) {

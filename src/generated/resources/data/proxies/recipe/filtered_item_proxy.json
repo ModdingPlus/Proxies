@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "group": "proxies:filtered_item_proxy",
+  "ingredients": [
+    {
+      "item": "proxies:item_proxy"
+    },
+    {
+      "item": "minecraft:comparator"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "proxies:filtered_item_proxy"
+  }
+}
