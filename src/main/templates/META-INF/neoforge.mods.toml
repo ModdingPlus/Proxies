@@ -5,8 +5,7 @@ issueTrackerURL="https://github.com/ModdingPlus/Proxies/issues"
 
 [[mods]]
 modId="proxies"
-# NOTE: keep in sync with mod_version in gradle.properties
-version="1.0.0"
+version="${mod_version}"
 displayName="Proxies"
 displayURL="https://www.curseforge.com/minecraft/mc-mods/proxies"
 credits="Thanks to the Forge Team, the Forge Discord Channel, and the MMD Discord Channel."

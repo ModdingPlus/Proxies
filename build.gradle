@@ -21,6 +21,19 @@ sourceSets.main.resources {
     srcDir 'src/generated/resources'
 }
 
+// neoforge.mods.toml lives in src/main/templates and has mod_version expanded
+// into a generated resources dir (the MDK's generateModMetadata pattern).
+// Expansion happens at build/sync time, so the result is a plain file that
+// also survives VS Code's bin/main resource copying.
+def generateModMetadata = tasks.register('generateModMetadata', ProcessResources) {
+    def replaceProperties = [mod_version: mod_version]
+    inputs.properties replaceProperties
+    expand replaceProperties
+    from 'src/main/templates'
+    into 'build/generated/sources/modMetadata'
+}
+sourceSets.main.resources.srcDir generateModMetadata
+
 repositories {
     maven {
         name = 'CurseMaven'
@@ -45,6 +58,9 @@ dependencies {
 
 neoForge {
     version = neoforge_version
+
+    // Regenerate the expanded mods.toml on IDE sync too, not just gradle runs.
+    ideSyncTask generateModMetadata
 
     parchment {
         minecraftVersion = parchment_minecraft_version
