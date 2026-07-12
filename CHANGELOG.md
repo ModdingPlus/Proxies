@@ -8,7 +8,8 @@ Full port to Minecraft 1.21.1 on NeoForge.
 - Rebuilt on NeoForge's new capability system; proxies now also work with
   blocks that expose capabilities without a block entity (e.g. cauldrons
   and composters).
-- Filtered proxies keep their filter contents and settings when broken.
+- Filter contents and settings are now ephemeral: breaking a filtered proxy
+  drops a plain block (the 1.16 version kept them on the item).
 - Config screen is built in (server config, editable in singleplayer or as
   operator); the server config file now lives in the instance `config`
   folder instead of `world/serverconfig`.

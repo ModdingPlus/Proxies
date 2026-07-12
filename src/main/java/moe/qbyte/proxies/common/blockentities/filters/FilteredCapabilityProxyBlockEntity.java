@@ -5,10 +5,7 @@ import moe.qbyte.proxies.api.filtering.IConfigurableFilter;
 import moe.qbyte.proxies.common.blockentities.GenericCapabilityProxyBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.core.component.DataComponentMap;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.items.IItemHandler;
@@ -45,20 +42,5 @@ public class FilteredCapabilityProxyBlockEntity<T,U> extends GenericCapabilityPr
         tag.put("filter", filterItemHandler.serializeNBT(registries));
         tag.putByte("filter_settings", filter.getFilterSettings().toNumber());
         super.saveAdditional(tag, registries);
-    }
-
-    @Override
-    protected void collectImplicitComponents(DataComponentMap.Builder components) {
-        super.collectImplicitComponents(components);
-        // carry the filter over to the dropped item (the loot table copies block
-        // entity components; placement restores BLOCK_ENTITY_DATA automatically);
-        // replaces the old BlockEntityTag loot NBT copy
-        if (this.getLevel() != null) {
-            CompoundTag tag = new CompoundTag();
-            tag.put("filter", this.filterItemHandler.serializeNBT(this.getLevel().registryAccess()));
-            tag.putByte("filter_settings", this.filter.getFilterSettings().toNumber());
-            tag.putString("id", BlockEntityType.getKey(this.getType()).toString());
-            components.set(DataComponents.BLOCK_ENTITY_DATA, CustomData.of(tag));
-        }
     }
 }
