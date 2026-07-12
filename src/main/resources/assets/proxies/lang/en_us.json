@@ -4,7 +4,7 @@
   "block.proxies.sided_item_proxy": "Side-Preserving Item Proxy",
   "tooltip.proxies.sided_item_proxy": "An item proxy that respects the side the proxy was accessed from.",
   "block.proxies.nullsided_item_proxy": "Null-Sided Item Proxy",
-  "tooltip.proxies.nullsided_item_proxy": "An item proxy that accesses the the target on... \"the null-side of the block\"??",
+  "tooltip.proxies.nullsided_item_proxy": "An item proxy that accesses the target on... \"the null-side of the block\"??",
   "block.proxies.junction_item_proxy": "Junction Item Proxy",
   "tooltip.proxies.junction_item_proxy": "An item proxy that functions as a junction, allowing crossing multiple proxy chains.",
   "block.proxies.sided_junction_item_proxy": "Side-Preserving Junction Item Proxy",
@@ -19,10 +19,10 @@
   "block.proxies.sided_fluid_proxy": "Side-Preserving Fluid Proxy",
   "tooltip.proxies.sided_fluid_proxy": "A fluid proxy that respects the side the proxy was accessed from.",
   "block.proxies.nullsided_fluid_proxy": "Null-Sided Fluid Proxy",
-  "tooltip.proxies.nullsided_fluid_proxy": "An fluid proxy that accesses the the target on... \"the null-side of the block\"??",
+  "tooltip.proxies.nullsided_fluid_proxy": "A fluid proxy that accesses the target on... \"the null-side of the block\"??",
   "block.proxies.junction_fluid_proxy": "Junction Fluid Proxy",
   "tooltip.proxies.junction_fluid_proxy": "A fluid proxy that functions as a junction, allowing crossing multiple proxy chains.",
-  "block.proxies.sided_junction_fluid_proxy": "Side-Preserving Fluid Item Proxy",
+  "block.proxies.sided_junction_fluid_proxy": "Side-Preserving Junction Fluid Proxy",
   "tooltip.proxies.sided_junction_fluid_proxy": "A junction fluid proxy that respects the side the proxy was accessed from.",
   "block.proxies.filtered_fluid_proxy": "Filtered Fluid Proxy",
   "tooltip.proxies.filtered_fluid_proxy": "A fluid proxy that allows filtering fluids.",
@@ -45,6 +45,9 @@
   "tooltip.proxies.blacklist": "Blacklist",
   "tooltip.proxies.toggle_nbt_filtering": "Toggle NBT Filtering",
   "tooltip.proxies.toggle_whitelist": "Toggle Whitelist",
+
+  "proxies.configuration.chain_length_limit": "Chain Length Limit",
+  "proxies.configuration.banned_proxy_targets": "Banned Proxy Targets",
 
   "itemGroup.proxies": "Proxies"
 }
