@@ -1,5 +1,6 @@
 plugins {
     id 'java-library'
+    id 'maven-publish'
     id 'net.neoforged.moddev' version '2.0.141'
     id 'me.modmuss50.mod-publish-plugin' version '2.1.1'
 }
@@ -102,6 +103,34 @@ tasks.named('runServer') {
     debugOptions.port = 5006
 }
 
+// The public surface other mods compile against: the api package
+// (CapabilityProxy, pointers, filtering, mergers, slots). MDG output is
+// mojmap, so consumers use a plain compileOnly on the api classifier.
+def apiJar = tasks.register('apiJar', Jar) {
+    from sourceSets.main.output
+    include 'moe/qbyte/proxies/api/**'
+    archiveClassifier = 'api'
+}
+
+assemble.dependsOn apiJar
+
+publishing.publications {
+    mavenJava(MavenPublication) {
+        artifactId = archives_name
+        from components.java
+        artifact apiJar
+    }
+}
+
+// Repacks the api jar under the exact file name the Modrinth maven needs
+// for classifier resolution (maven.modrinth:qb-proxies:<version>:api).
+def modrinthApiJar = tasks.register('modrinthApiJar', Jar) {
+    dependsOn apiJar
+    from apiJar.map { zipTree(it.archiveFile) }
+    destinationDirectory = layout.buildDirectory.dir('modrinthApi')
+    archiveFileName = "qb-proxies-${mod_version}-api.jar"
+}
+
 // Uploads the release jar to CurseForge (and later Modrinth): `./gradlew publishMods`.
 // Expects CURSEFORGE_TOKEN / MODRINTH_TOKEN in the environment, falling back to
 // gradle properties (e.g. from ~/.gradle/gradle.properties). Set the gradle
@@ -137,5 +166,8 @@ publishMods {
         file = modJar
         modLoaders.add('neoforge')
         displayName = "Proxies ${mod_version} [NeoForge]"
+        // single-loader project: the plain version number is already a unique
+        // maven coordinate; the api jar rides along as an additional file
+        additionalFiles.from(modrinthApiJar)
     }
 }
