@@ -17,13 +17,13 @@ A mod that provides passive blocks that provide access to target blocks' invento
 [[dependencies.proxies]]
     modId="neoforge"
     type="required"
-    versionRange="[21.1.169,)"
+    versionRange="[21.11.42,)"
     ordering="NONE"
     side="BOTH"
 
 [[dependencies.proxies]]
     modId="minecraft"
     type="required"
-    versionRange="[1.21.1,1.21.2)"
+    versionRange="[1.21.11,1.21.12)"
     ordering="NONE"
     side="BOTH"

@@ -1,7 +1,7 @@
 plugins {
     id 'java-library'
     id 'maven-publish'
-    id 'net.neoforged.moddev' version '2.0.141'
+    id 'net.neoforged.moddev' version '2.0.142'
     id 'me.modmuss50.mod-publish-plugin' version '2.1.1'
 }
 
@@ -58,14 +58,12 @@ dependencies {
     // Powah: simple FE endpoints (creative energy cell, cables, batteries).
     // Fluid endpoints come from vanilla cauldrons (NeoForge exposes a
     // fluid handler on them), so no tank mod is needed.
-    runtimeOnly 'curse.maven:pipez-443900:8351631'
-    runtimeOnly 'curse.maven:powah-rearchitected-633483:8011715'
-    runtimeOnly 'curse.maven:cloth-config-348521:5729127'
-    runtimeOnly 'curse.maven:guideme-1173950:8129788'
-    // Jade (in-world block/energy overlay) as a dev debugging tool.
-    // Pinned by Modrinth version id (plain version numbers are ambiguous
-    // across game versions): yd8FKCmx is Jade-1.21.1-NeoForge-15.10.5.jar.
-    runtimeOnly 'maven.modrinth:jade:yd8FKCmx'
+    // TODO(1.21.11): re-pin once 1.21.11 builds of these are published;
+    // the file ids below are 1.21.1 builds and crash newer dev runs.
+    // runtimeOnly 'curse.maven:pipez-443900:8351631'
+    // runtimeOnly 'curse.maven:powah-rearchitected-633483:8011715'
+    // runtimeOnly 'curse.maven:cloth-config-348521:5729127'
+    // runtimeOnly 'curse.maven:guideme-1173950:8129788'
 }
 
 neoForge {
