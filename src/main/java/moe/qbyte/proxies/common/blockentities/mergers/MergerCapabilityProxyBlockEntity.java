@@ -14,14 +14,14 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.capabilities.BlockCapability;
 
-import javax.annotation.Nullable;
-import javax.annotation.ParametersAreNonnullByDefault;
+import org.jspecify.annotations.Nullable;
+import org.jspecify.annotations.NullMarked;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Optional;
 
-@ParametersAreNonnullByDefault
+@NullMarked
 public class MergerCapabilityProxyBlockEntity extends CommonCapabilityProxyBlockEntity {
     private final MergerFunctionMap mergerFunctions = new MergerFunctionMap();
     // resolved (possibly merged) handlers per capability; cleared on invalidation

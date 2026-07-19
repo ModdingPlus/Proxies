@@ -8,10 +8,10 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.capabilities.BlockCapability;
 
-import javax.annotation.Nullable;
-import javax.annotation.ParametersAreNonnullByDefault;
+import org.jspecify.annotations.Nullable;
+import org.jspecify.annotations.NullMarked;
 
-@ParametersAreNonnullByDefault
+@NullMarked
 public abstract class CommonCapabilityProxyBlockEntity extends CapabilityProxyBlockEntity {
     public CommonCapabilityProxyBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, BlockCapability<?, ?>... supportedCapabilities) {
         super(type, pos, state, supportedCapabilities);

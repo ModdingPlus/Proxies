@@ -10,22 +10,22 @@ import net.neoforged.neoforge.transfer.access.ItemAccess;
 import net.neoforged.neoforge.transfer.fluid.FluidResource;
 import net.neoforged.neoforge.transfer.item.ItemResource;
 
-import javax.annotation.Nonnull;
+import org.jspecify.annotations.NonNull;
 
 public class ItemHandlerFluidFilter implements IConfigurableFilter<FluidResource> {
     private final ResourceHandler<ItemResource> handler;
     private final FilterSettings filterSettings;
 
-    public ItemHandlerFluidFilter(@Nonnull ResourceHandler<ItemResource> handler) {
+    public ItemHandlerFluidFilter(@NonNull ResourceHandler<ItemResource> handler) {
         this(handler, new FilterSettings());
     }
-    public ItemHandlerFluidFilter(@Nonnull ResourceHandler<ItemResource> handler, @Nonnull FilterSettings filterSettings) {
+    public ItemHandlerFluidFilter(@NonNull ResourceHandler<ItemResource> handler, @NonNull FilterSettings filterSettings) {
         this.handler = handler;
         this.filterSettings = filterSettings;
     }
 
     @Override
-    public boolean test(@Nonnull FluidResource resource) {
+    public boolean test(@NonNull FluidResource resource) {
         NonNullList<FluidResource> filterFluids = getAllFluidsFromItemHandler(this.handler);
         for(FluidResource filterFluid : filterFluids){
             boolean hit = this.filterSettings.isIgnoreNBT() ? resource.getFluid() == filterFluid.getFluid() : resource.equals(filterFluid);

@@ -8,8 +8,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.neoforged.neoforge.capabilities.BlockCapability;
 
-import javax.annotation.Nullable;
-import javax.annotation.ParametersAreNonnullByDefault;
+import org.jspecify.annotations.Nullable;
+import org.jspecify.annotations.NullMarked;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
@@ -24,7 +24,7 @@ import java.util.List;
  * {@code BlockCapabilityCache}; {@link #listenToChainNodes(Collection)} makes sure any
  * change along the resolved chain wakes those caches up in a single flat step.</p>
  */
-@ParametersAreNonnullByDefault
+@NullMarked
 public interface CapabilityProxy {
     /** Pointers should be static instances shared across calls wherever possible. **/
     <T> CapabilityPointer<T> getProxyCapabilityPointer(BlockCapability<T, Direction> capability, @Nullable Direction accessedSide, @Nullable Direction actualSide, int chainIndex);

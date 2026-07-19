@@ -1,6 +1,6 @@
 package moe.qbyte.proxies.api.filtering;
 
-import javax.annotation.Nonnull;
+import org.jspecify.annotations.NonNull;
 
 public class FilterSettings {
     private FilterMode mode = FilterMode.WHITELIST;
@@ -53,7 +53,7 @@ public class FilterSettings {
         return new FilterSettings((num&1) == 0 ? FilterMode.WHITELIST : FilterMode.BLACKLIST, (num&2) == 2);
     }
 
-    public boolean equals(@Nonnull FilterSettings other){
+    public boolean equals(@NonNull FilterSettings other){
         return other.getMode() == this.getMode() && other.isIgnoreNBT() == this.ignoreNBT;
     }
 }

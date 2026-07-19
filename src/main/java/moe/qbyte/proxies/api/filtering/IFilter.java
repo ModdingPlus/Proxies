@@ -1,7 +1,7 @@
 package moe.qbyte.proxies.api.filtering;
 
-import javax.annotation.Nonnull;
+import org.jspecify.annotations.NonNull;
 
 public interface IFilter<T> {
-    boolean test(@Nonnull T stack);
+    boolean test(@NonNull T stack);
 }

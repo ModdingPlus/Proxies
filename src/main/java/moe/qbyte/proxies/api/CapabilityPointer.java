@@ -5,11 +5,11 @@ import net.minecraft.core.Direction;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 
-import javax.annotation.Nullable;
-import javax.annotation.ParametersAreNonnullByDefault;
+import org.jspecify.annotations.Nullable;
+import org.jspecify.annotations.NullMarked;
 import java.util.function.Function;
 
-@ParametersAreNonnullByDefault
+@NullMarked
 public class CapabilityPointer<T>{
     private static final CapabilityPointer<?> EMPTY = new CapabilityPointer<>();
     final private boolean isPresent;

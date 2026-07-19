@@ -3,22 +3,22 @@ package moe.qbyte.proxies.api.filtering;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.item.ItemResource;
 
-import javax.annotation.Nonnull;
+import org.jspecify.annotations.NonNull;
 
 public class ItemHandlerItemFilter implements IConfigurableFilter<ItemResource> {
     private final ResourceHandler<ItemResource> handler;
     private final FilterSettings filterSettings;
 
-    public ItemHandlerItemFilter(@Nonnull ResourceHandler<ItemResource> handler) {
+    public ItemHandlerItemFilter(@NonNull ResourceHandler<ItemResource> handler) {
         this(handler, new FilterSettings());
     }
-    public ItemHandlerItemFilter(@Nonnull ResourceHandler<ItemResource> handler, @Nonnull FilterSettings filterSettings) {
+    public ItemHandlerItemFilter(@NonNull ResourceHandler<ItemResource> handler, @NonNull FilterSettings filterSettings) {
         this.handler = handler;
         this.filterSettings = filterSettings;
     }
 
     @Override
-    public boolean test(@Nonnull ItemResource resource) {
+    public boolean test(@NonNull ItemResource resource) {
         for(int i = 0; i < this.handler.size(); i++){
             ItemResource filterResource = this.handler.getResource(i);
             if(filterResource.isEmpty())

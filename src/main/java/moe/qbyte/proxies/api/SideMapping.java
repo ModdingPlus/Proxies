@@ -2,7 +2,7 @@ package moe.qbyte.proxies.api;
 
 import net.minecraft.core.Direction;
 
-import javax.annotation.Nullable;
+import org.jspecify.annotations.Nullable;
 
 public enum SideMapping {
     REGULAR,
