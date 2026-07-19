@@ -62,11 +62,10 @@ dependencies {
     // ambiguous (one file per MC version) and resolves to the wrong game
     // version. pR7m3bTK is fastpipes-1.21.11-2.0.1.jar.
     runtimeOnly 'maven.modrinth:fast-pipes:pR7m3bTK'
-    // TODO(1.21.11): still needs an energy test mod; Powah and its libs
-    // below have no 1.21.11 builds yet (the file ids are 1.21.1 builds).
-    // runtimeOnly 'curse.maven:powah-rearchitected-633483:8011715'
-    // runtimeOnly 'curse.maven:cloth-config-348521:5729127'
-    // runtimeOnly 'curse.maven:guideme-1173950:8129788'
+    // Miliwatt (../Miliwatt): our own tiny FE test mod (creative generator,
+    // battery, electric furnace). Run `./gradlew jar` over there after
+    // changing it; an empty tree just means the mod is absent from dev runs.
+    runtimeOnly fileTree(dir: '../Miliwatt/build/libs', include: 'miliwatt-*.jar', exclude: '*-sources.jar')
 }
 
 neoForge {
