@@ -3,6 +3,7 @@ package moe.qbyte.proxies.client.widgets;
 import moe.qbyte.proxies.Proxies;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 
@@ -45,10 +46,10 @@ public class CycleButtonWidget extends Button {
         // button frame from the shared atlas; rows match the old vanilla
         // disabled/normal/hovered strip layout
         int row = !this.active ? 0 : (this.isHoveredOrFocused() ? 2 : 1);
-        guiGraphics.blit(COMMON_ATLAS_LOCATION, this.getX(), this.getY(), 80, row * 18, 18, 18);
-        guiGraphics.blit(this.iconTexture, this.getX()+1, this.getY()+1,
+        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, COMMON_ATLAS_LOCATION, this.getX(), this.getY(), 80, row * 18, 18, 18, 256, 256);
+        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, this.iconTexture, this.getX()+1, this.getY()+1,
                 this.segmentBaseOffsetX + this.segmentDeltaX * this.getSegmentIndex(),
                 this.segmentBaseOffsetY + this.segmentDeltaY * this.getSegmentIndex(),
-                16, 16);
+                16, 16, 256, 256);
     }
 }
