@@ -21,23 +21,23 @@ public class ModBlockEntities {
 
     public static final Supplier<BlockEntityType<GenericCapabilityProxyBlockEntity>> ITEM_PROXY = BLOCK_ENTITIES.register("item_proxy",
             () -> new BlockEntityType<>(
-                    (pos, state) -> new GenericCapabilityProxyBlockEntity(ModBlockEntities.ITEM_PROXY.get(), pos, state, SideMapping.REGULAR, Capabilities.ItemHandler.BLOCK),
+                    (pos, state) -> new GenericCapabilityProxyBlockEntity(ModBlockEntities.ITEM_PROXY.get(), pos, state, SideMapping.REGULAR, Capabilities.Item.BLOCK),
                     Set.of(ModBlocks.ITEM_PROXY.get())));
     public static final Supplier<BlockEntityType<GenericCapabilityProxyBlockEntity>> SIDED_ITEM_PROXY = BLOCK_ENTITIES.register("sided_item_proxy",
             () -> new BlockEntityType<>(
-                    (pos, state) -> new GenericCapabilityProxyBlockEntity(ModBlockEntities.SIDED_ITEM_PROXY.get(), pos, state, SideMapping.SIDED, Capabilities.ItemHandler.BLOCK),
+                    (pos, state) -> new GenericCapabilityProxyBlockEntity(ModBlockEntities.SIDED_ITEM_PROXY.get(), pos, state, SideMapping.SIDED, Capabilities.Item.BLOCK),
                     Set.of(ModBlocks.SIDED_ITEM_PROXY.get())));
     public static final Supplier<BlockEntityType<GenericCapabilityProxyBlockEntity>> NULLSIDED_ITEM_PROXY = BLOCK_ENTITIES.register("nullsided_item_proxy",
             () -> new BlockEntityType<>(
-                    (pos, state) -> new GenericCapabilityProxyBlockEntity(ModBlockEntities.NULLSIDED_ITEM_PROXY.get(), pos, state, SideMapping.NULLSIDED, Capabilities.ItemHandler.BLOCK),
+                    (pos, state) -> new GenericCapabilityProxyBlockEntity(ModBlockEntities.NULLSIDED_ITEM_PROXY.get(), pos, state, SideMapping.NULLSIDED, Capabilities.Item.BLOCK),
                     Set.of(ModBlocks.NULLSIDED_ITEM_PROXY.get())));
     public static final Supplier<BlockEntityType<GenericCapabilityProxyBlockEntity>> JUNCTION_ITEM_PROXY = BLOCK_ENTITIES.register("junction_item_proxy",
             () -> new BlockEntityType<>(
-                    (pos, state) -> new GenericCapabilityProxyBlockEntity(ModBlockEntities.JUNCTION_ITEM_PROXY.get(), pos, state, SideMapping.JUNCTION, Capabilities.ItemHandler.BLOCK),
+                    (pos, state) -> new GenericCapabilityProxyBlockEntity(ModBlockEntities.JUNCTION_ITEM_PROXY.get(), pos, state, SideMapping.JUNCTION, Capabilities.Item.BLOCK),
                     Set.of(ModBlocks.JUNCTION_ITEM_PROXY.get())));
     public static final Supplier<BlockEntityType<GenericCapabilityProxyBlockEntity>> SIDED_JUNCTION_ITEM_PROXY = BLOCK_ENTITIES.register("sided_junction_item_proxy",
             () -> new BlockEntityType<>(
-                    (pos, state) -> new GenericCapabilityProxyBlockEntity(ModBlockEntities.SIDED_JUNCTION_ITEM_PROXY.get(), pos, state, SideMapping.SIDED_JUNCTION, Capabilities.ItemHandler.BLOCK),
+                    (pos, state) -> new GenericCapabilityProxyBlockEntity(ModBlockEntities.SIDED_JUNCTION_ITEM_PROXY.get(), pos, state, SideMapping.SIDED_JUNCTION, Capabilities.Item.BLOCK),
                     Set.of(ModBlocks.SIDED_JUNCTION_ITEM_PROXY.get())));
     public static final Supplier<BlockEntityType<FilteredItemProxyBlockEntity>> FILTERED_ITEM_PROXY = BLOCK_ENTITIES.register("filtered_item_proxy",
             () -> new BlockEntityType<>(
@@ -50,23 +50,23 @@ public class ModBlockEntities {
 
     public static final Supplier<BlockEntityType<GenericCapabilityProxyBlockEntity>> FLUID_PROXY = BLOCK_ENTITIES.register("fluid_proxy",
             () -> new BlockEntityType<>(
-                    (pos, state) -> new GenericCapabilityProxyBlockEntity(ModBlockEntities.FLUID_PROXY.get(), pos, state, SideMapping.REGULAR, Capabilities.FluidHandler.BLOCK),
+                    (pos, state) -> new GenericCapabilityProxyBlockEntity(ModBlockEntities.FLUID_PROXY.get(), pos, state, SideMapping.REGULAR, Capabilities.Fluid.BLOCK),
                     Set.of(ModBlocks.FLUID_PROXY.get())));
     public static final Supplier<BlockEntityType<GenericCapabilityProxyBlockEntity>> SIDED_FLUID_PROXY = BLOCK_ENTITIES.register("sided_fluid_proxy",
             () -> new BlockEntityType<>(
-                    (pos, state) -> new GenericCapabilityProxyBlockEntity(ModBlockEntities.SIDED_FLUID_PROXY.get(), pos, state, SideMapping.SIDED, Capabilities.FluidHandler.BLOCK),
+                    (pos, state) -> new GenericCapabilityProxyBlockEntity(ModBlockEntities.SIDED_FLUID_PROXY.get(), pos, state, SideMapping.SIDED, Capabilities.Fluid.BLOCK),
                     Set.of(ModBlocks.SIDED_FLUID_PROXY.get())));
     public static final Supplier<BlockEntityType<GenericCapabilityProxyBlockEntity>> NULLSIDED_FLUID_PROXY = BLOCK_ENTITIES.register("nullsided_fluid_proxy",
             () -> new BlockEntityType<>(
-                    (pos, state) -> new GenericCapabilityProxyBlockEntity(ModBlockEntities.NULLSIDED_FLUID_PROXY.get(), pos, state, SideMapping.NULLSIDED, Capabilities.FluidHandler.BLOCK),
+                    (pos, state) -> new GenericCapabilityProxyBlockEntity(ModBlockEntities.NULLSIDED_FLUID_PROXY.get(), pos, state, SideMapping.NULLSIDED, Capabilities.Fluid.BLOCK),
                     Set.of(ModBlocks.NULLSIDED_FLUID_PROXY.get())));
     public static final Supplier<BlockEntityType<GenericCapabilityProxyBlockEntity>> JUNCTION_FLUID_PROXY = BLOCK_ENTITIES.register("junction_fluid_proxy",
             () -> new BlockEntityType<>(
-                    (pos, state) -> new GenericCapabilityProxyBlockEntity(ModBlockEntities.JUNCTION_FLUID_PROXY.get(), pos, state, SideMapping.JUNCTION, Capabilities.FluidHandler.BLOCK),
+                    (pos, state) -> new GenericCapabilityProxyBlockEntity(ModBlockEntities.JUNCTION_FLUID_PROXY.get(), pos, state, SideMapping.JUNCTION, Capabilities.Fluid.BLOCK),
                     Set.of(ModBlocks.JUNCTION_FLUID_PROXY.get())));
     public static final Supplier<BlockEntityType<GenericCapabilityProxyBlockEntity>> SIDED_JUNCTION_FLUID_PROXY = BLOCK_ENTITIES.register("sided_junction_fluid_proxy",
             () -> new BlockEntityType<>(
-                    (pos, state) -> new GenericCapabilityProxyBlockEntity(ModBlockEntities.SIDED_JUNCTION_FLUID_PROXY.get(), pos, state, SideMapping.SIDED_JUNCTION, Capabilities.FluidHandler.BLOCK),
+                    (pos, state) -> new GenericCapabilityProxyBlockEntity(ModBlockEntities.SIDED_JUNCTION_FLUID_PROXY.get(), pos, state, SideMapping.SIDED_JUNCTION, Capabilities.Fluid.BLOCK),
                     Set.of(ModBlocks.SIDED_JUNCTION_FLUID_PROXY.get())));
     public static final Supplier<BlockEntityType<FilteredFluidProxyBlockEntity>> FILTERED_FLUID_PROXY = BLOCK_ENTITIES.register("filtered_fluid_proxy",
             () -> new BlockEntityType<>(
@@ -79,11 +79,11 @@ public class ModBlockEntities {
 
     public static final Supplier<BlockEntityType<GenericCapabilityProxyBlockEntity>> ENERGY_PROXY = BLOCK_ENTITIES.register("energy_proxy",
             () -> new BlockEntityType<>(
-                    (pos, state) -> new GenericCapabilityProxyBlockEntity(ModBlockEntities.ENERGY_PROXY.get(), pos, state, SideMapping.REGULAR, Capabilities.EnergyStorage.BLOCK),
+                    (pos, state) -> new GenericCapabilityProxyBlockEntity(ModBlockEntities.ENERGY_PROXY.get(), pos, state, SideMapping.REGULAR, Capabilities.Energy.BLOCK),
                     Set.of(ModBlocks.ENERGY_PROXY.get())));
     public static final Supplier<BlockEntityType<GenericCapabilityProxyBlockEntity>> JUNCTION_ENERGY_PROXY = BLOCK_ENTITIES.register("junction_energy_proxy",
             () -> new BlockEntityType<>(
-                    (pos, state) -> new GenericCapabilityProxyBlockEntity(ModBlockEntities.JUNCTION_ENERGY_PROXY.get(), pos, state, SideMapping.JUNCTION, Capabilities.EnergyStorage.BLOCK),
+                    (pos, state) -> new GenericCapabilityProxyBlockEntity(ModBlockEntities.JUNCTION_ENERGY_PROXY.get(), pos, state, SideMapping.JUNCTION, Capabilities.Energy.BLOCK),
                     Set.of(ModBlocks.JUNCTION_ENERGY_PROXY.get())));
     public static final Supplier<BlockEntityType<MergerEnergyProxyBlockEntity>> MERGER_ENERGY_PROXY = BLOCK_ENTITIES.register("merger_energy_proxy",
             () -> new BlockEntityType<>(

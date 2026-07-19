@@ -1,44 +1,35 @@
 package moe.qbyte.proxies.api.filtering;
 
-import net.minecraft.core.NonNullList;
-import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.items.IItemHandler;
+import net.neoforged.neoforge.transfer.ResourceHandler;
+import net.neoforged.neoforge.transfer.item.ItemResource;
 
 import javax.annotation.Nonnull;
 
-public class ItemHandlerItemFilter implements IConfigurableFilter<ItemStack> {
-    private IItemHandler handler;
-    private FilterSettings filterSettings;
+public class ItemHandlerItemFilter implements IConfigurableFilter<ItemResource> {
+    private final ResourceHandler<ItemResource> handler;
+    private final FilterSettings filterSettings;
 
-    public ItemHandlerItemFilter(@Nonnull IItemHandler handler) {
-        this.handler = handler;
-        this.filterSettings = new FilterSettings();
+    public ItemHandlerItemFilter(@Nonnull ResourceHandler<ItemResource> handler) {
+        this(handler, new FilterSettings());
     }
-    public ItemHandlerItemFilter(@Nonnull IItemHandler handler, @Nonnull FilterSettings filterSettings) {
+    public ItemHandlerItemFilter(@Nonnull ResourceHandler<ItemResource> handler, @Nonnull FilterSettings filterSettings) {
         this.handler = handler;
         this.filterSettings = filterSettings;
     }
 
     @Override
-    public boolean test(@Nonnull ItemStack stack) {
-        NonNullList<ItemStack> filterStacks = getStacksFromItemHandler(handler, false);
-        for(ItemStack filterStack : filterStacks){
-            boolean hit = this.filterSettings.isIgnoreNBT() ? stack.getItem()==filterStack.getItem() : ItemStack.isSameItemSameComponents(filterStack, stack);
+    public boolean test(@Nonnull ItemResource resource) {
+        for(int i = 0; i < this.handler.size(); i++){
+            ItemResource filterResource = this.handler.getResource(i);
+            if(filterResource.isEmpty())
+                continue;
+            // ItemResource equality is item + component patch, matching the old
+            // isSameItemSameComponents check; "ignore NBT" compares the item only
+            boolean hit = this.filterSettings.isIgnoreNBT() ? resource.getItem()==filterResource.getItem() : resource.equals(filterResource);
             if(hit)
                 return this.filterSettings.isWhitelist();
         }
         return !this.filterSettings.isWhitelist();
-    }
-
-    private static NonNullList<ItemStack> getStacksFromItemHandler(IItemHandler handler, boolean includeEmptyStacks){
-        NonNullList<ItemStack> ret = NonNullList.create();
-        for(int i=0; i < handler.getSlots(); i++){
-            ItemStack stack = handler.getStackInSlot(i);
-            if(includeEmptyStacks || !stack.isEmpty()){
-                ret.add(stack);
-            }
-        }
-        return ret;
     }
 
     @Override

@@ -70,25 +70,25 @@ public class Proxies {
     }
 
     private void registerCapabilities(RegisterCapabilitiesEvent event) {
-        registerProxy(event, Capabilities.ItemHandler.BLOCK, ModBlockEntities.ITEM_PROXY);
-        registerProxy(event, Capabilities.ItemHandler.BLOCK, ModBlockEntities.SIDED_ITEM_PROXY);
-        registerProxy(event, Capabilities.ItemHandler.BLOCK, ModBlockEntities.NULLSIDED_ITEM_PROXY);
-        registerProxy(event, Capabilities.ItemHandler.BLOCK, ModBlockEntities.JUNCTION_ITEM_PROXY);
-        registerProxy(event, Capabilities.ItemHandler.BLOCK, ModBlockEntities.SIDED_JUNCTION_ITEM_PROXY);
-        registerProxy(event, Capabilities.ItemHandler.BLOCK, ModBlockEntities.FILTERED_ITEM_PROXY);
-        registerProxy(event, Capabilities.ItemHandler.BLOCK, ModBlockEntities.MERGER_ITEM_PROXY);
+        registerProxy(event, Capabilities.Item.BLOCK, ModBlockEntities.ITEM_PROXY);
+        registerProxy(event, Capabilities.Item.BLOCK, ModBlockEntities.SIDED_ITEM_PROXY);
+        registerProxy(event, Capabilities.Item.BLOCK, ModBlockEntities.NULLSIDED_ITEM_PROXY);
+        registerProxy(event, Capabilities.Item.BLOCK, ModBlockEntities.JUNCTION_ITEM_PROXY);
+        registerProxy(event, Capabilities.Item.BLOCK, ModBlockEntities.SIDED_JUNCTION_ITEM_PROXY);
+        registerProxy(event, Capabilities.Item.BLOCK, ModBlockEntities.FILTERED_ITEM_PROXY);
+        registerProxy(event, Capabilities.Item.BLOCK, ModBlockEntities.MERGER_ITEM_PROXY);
 
-        registerProxy(event, Capabilities.FluidHandler.BLOCK, ModBlockEntities.FLUID_PROXY);
-        registerProxy(event, Capabilities.FluidHandler.BLOCK, ModBlockEntities.SIDED_FLUID_PROXY);
-        registerProxy(event, Capabilities.FluidHandler.BLOCK, ModBlockEntities.NULLSIDED_FLUID_PROXY);
-        registerProxy(event, Capabilities.FluidHandler.BLOCK, ModBlockEntities.JUNCTION_FLUID_PROXY);
-        registerProxy(event, Capabilities.FluidHandler.BLOCK, ModBlockEntities.SIDED_JUNCTION_FLUID_PROXY);
-        registerProxy(event, Capabilities.FluidHandler.BLOCK, ModBlockEntities.FILTERED_FLUID_PROXY);
-        registerProxy(event, Capabilities.FluidHandler.BLOCK, ModBlockEntities.MERGER_FLUID_PROXY);
+        registerProxy(event, Capabilities.Fluid.BLOCK, ModBlockEntities.FLUID_PROXY);
+        registerProxy(event, Capabilities.Fluid.BLOCK, ModBlockEntities.SIDED_FLUID_PROXY);
+        registerProxy(event, Capabilities.Fluid.BLOCK, ModBlockEntities.NULLSIDED_FLUID_PROXY);
+        registerProxy(event, Capabilities.Fluid.BLOCK, ModBlockEntities.JUNCTION_FLUID_PROXY);
+        registerProxy(event, Capabilities.Fluid.BLOCK, ModBlockEntities.SIDED_JUNCTION_FLUID_PROXY);
+        registerProxy(event, Capabilities.Fluid.BLOCK, ModBlockEntities.FILTERED_FLUID_PROXY);
+        registerProxy(event, Capabilities.Fluid.BLOCK, ModBlockEntities.MERGER_FLUID_PROXY);
 
-        registerProxy(event, Capabilities.EnergyStorage.BLOCK, ModBlockEntities.ENERGY_PROXY);
-        registerProxy(event, Capabilities.EnergyStorage.BLOCK, ModBlockEntities.JUNCTION_ENERGY_PROXY);
-        registerProxy(event, Capabilities.EnergyStorage.BLOCK, ModBlockEntities.MERGER_ENERGY_PROXY);
+        registerProxy(event, Capabilities.Energy.BLOCK, ModBlockEntities.ENERGY_PROXY);
+        registerProxy(event, Capabilities.Energy.BLOCK, ModBlockEntities.JUNCTION_ENERGY_PROXY);
+        registerProxy(event, Capabilities.Energy.BLOCK, ModBlockEntities.MERGER_ENERGY_PROXY);
     }
 
     private static <T, BE extends CapabilityProxyBlockEntity> void registerProxy(RegisterCapabilitiesEvent event, BlockCapability<T, Direction> capability, Supplier<BlockEntityType<BE>> type) {
