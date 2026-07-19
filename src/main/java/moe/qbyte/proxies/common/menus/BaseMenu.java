@@ -8,23 +8,22 @@ import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.inventory.Slot;
-import net.neoforged.neoforge.items.IItemHandler;
-import net.neoforged.neoforge.items.SlotItemHandler;
-import net.neoforged.neoforge.items.wrapper.InvWrapper;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.neoforged.neoforge.transfer.IndexModifier;
+import net.neoforged.neoforge.transfer.ResourceHandler;
+import net.neoforged.neoforge.transfer.item.ItemResource;
+import net.neoforged.neoforge.transfer.item.ResourceHandlerSlot;
 
 import javax.annotation.Nullable;
 
 public abstract class BaseMenu extends AbstractContainerMenu {
 
     protected Inventory playerInventory;
-    protected InvWrapper playerInventoryHandler;
     protected BlockEntity blockEntity;
 
     protected BaseMenu(@Nullable MenuType<?> type, int id, Inventory playerInventory, BlockEntity blockEntity) {
         super(type, id);
         this.blockEntity = blockEntity;
-        this.playerInventoryHandler = new InvWrapper(playerInventory);
         this.playerInventory = playerInventory;
     }
 
@@ -46,38 +45,34 @@ public abstract class BaseMenu extends AbstractContainerMenu {
         return AbstractContainerMenu.stillValid(ContainerLevelAccess.create(blockEntity.getLevel(), blockEntity.getBlockPos()), player, blockEntity.getBlockState().getBlock());
     }
 
-
-    protected int addSlotRange(IItemHandler handler, int index, int x, int y, int amount, int dx) {
-        return this.addSlotRange(handler, index, x, y, amount, dx, SlotItemHandler::new);
-    }
-    protected int addSlotRange(IItemHandler handler, int index, int x, int y, int amount, int dx, QuadFunction<IItemHandler, Integer, Integer, Integer, ? extends SlotItemHandler> factory) {
+    protected int addSlotRange(ResourceHandler<ItemResource> handler, IndexModifier<ItemResource> modifier, int index, int x, int y, int amount, int dx, ResourceSlotFactory factory) {
         for (int i = 0 ; i < amount ; i++) {
-            addSlot(factory.apply(handler, index, x, y));
+            addSlot(factory.create(handler, modifier, index, x, y));
             x += dx;
             index++;
         }
         return index;
     }
 
-    protected int addSlotBox(IItemHandler handler, int index, int x, int y, int horAmount, int dx, int verAmount, int dy) {
-        for (int j = 0 ; j < verAmount ; j++) {
-            index = addSlotRange(handler, index, x, y, horAmount, dx);
-            y += dy;
-        }
-        return index;
-    }
-
-    protected void layoutPlayerInventorySlots(IItemHandler inventory, int leftCol, int topRow) {
+    // player slots use plain vanilla slots now instead of the old
+    // InvWrapper + SlotItemHandler pair (both gone with the transfer API)
+    protected void layoutPlayerInventorySlots(int leftCol, int topRow) {
         // Player inventory
-        addSlotBox(inventory, 9, leftCol, topRow, 9, 18, 3, 18);
+        for (int row = 0 ; row < 3 ; row++) {
+            for (int col = 0 ; col < 9 ; col++) {
+                this.addSlot(new Slot(this.playerInventory, 9 + row * 9 + col, leftCol + col * 18, topRow + row * 18));
+            }
+        }
 
         // Hotbar
         topRow += 58;
-        this.addSlotRange(inventory, 0, leftCol, topRow, 9, 18);
+        for (int col = 0 ; col < 9 ; col++) {
+            this.addSlot(new Slot(this.playerInventory, col, leftCol + col * 18, topRow));
+        }
     }
 
     @FunctionalInterface
-    public interface QuadFunction<T,U,V,W,RET>{
-        RET apply(T par1,U par2,V par3,W par4);
+    public interface ResourceSlotFactory {
+        ResourceHandlerSlot create(ResourceHandler<ItemResource> handler, IndexModifier<ItemResource> modifier, int index, int x, int y);
     }
 }

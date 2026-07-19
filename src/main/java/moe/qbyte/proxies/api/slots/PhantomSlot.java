@@ -4,14 +4,14 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.items.IItemHandler;
-import net.neoforged.neoforge.items.SlotItemHandler;
+import net.neoforged.neoforge.transfer.IndexModifier;
+import net.neoforged.neoforge.transfer.ResourceHandler;
+import net.neoforged.neoforge.transfer.item.ItemResource;
+import net.neoforged.neoforge.transfer.item.ResourceHandlerSlot;
 
-import javax.annotation.Nonnull;
-
-public class PhantomSlot extends SlotItemHandler implements ICustomSlot {
-    public PhantomSlot(IItemHandler itemHandler, int index, int xPosition, int yPosition) {
-        super(itemHandler, index, xPosition, yPosition);
+public class PhantomSlot extends ResourceHandlerSlot implements ICustomSlot {
+    public PhantomSlot(ResourceHandler<ItemResource> handler, IndexModifier<ItemResource> modifier, int index, int xPosition, int yPosition) {
+        super(handler, modifier, index, xPosition, yPosition);
     }
 
     @Override
@@ -54,11 +54,6 @@ public class PhantomSlot extends SlotItemHandler implements ICustomSlot {
         return false;
     }
 
-    @Override
-    @Nonnull
-    public ItemStack remove(int amount)
-    {
-        //not strictly necessary but just to be on the safe side
-        return ItemStack.EMPTY;
-    }
+    // remove(int) is final on StackCopySlot now; mayPickup=false already
+    // keeps vanilla from pulling anything out of the slot
 }

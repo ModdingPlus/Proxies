@@ -11,7 +11,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
 public class FilteredCapabilityProxyMenu extends BaseMenu {
-    private FilteredCapabilityProxyBlockEntity<?,?> proxy;
+    private FilteredCapabilityProxyBlockEntity<?> proxy;
 
     private final FilterSettings filterSettings = new FilterSettings();
 
@@ -19,10 +19,10 @@ public class FilteredCapabilityProxyMenu extends BaseMenu {
         super(ModMenus.FILTERED_CAPABILITY_PROXY.get(), windowId, playerInventory, level.getBlockEntity(pos));
 
         if(blockEntity instanceof FilteredCapabilityProxyBlockEntity) {
-            this.proxy = (FilteredCapabilityProxyBlockEntity<?,?>) blockEntity;
-            this.addSlotRange(proxy.getFilterItemHandler(), 0, 62, 18, 3, 18, PhantomSlot::new);
+            this.proxy = (FilteredCapabilityProxyBlockEntity<?>) blockEntity;
+            this.addSlotRange(proxy.getFilterItemHandler(), proxy.getFilterItemHandler()::set, 0, 62, 18, 3, 18, PhantomSlot::new);
         }
-        this.layoutPlayerInventorySlots(this.playerInventoryHandler,8, 50);
+        this.layoutPlayerInventorySlots(8, 50);
 
         addDataSlot(new DataSlot() {
             @Override
@@ -57,7 +57,7 @@ public class FilteredCapabilityProxyMenu extends BaseMenu {
     public FilterSettings getFilterSettings(){
         return this.filterSettings;
     }
-    public FilteredCapabilityProxyBlockEntity<?,?> getBlockEntity(){
+    public FilteredCapabilityProxyBlockEntity<?> getBlockEntity(){
         return this.proxy;
     }
 
