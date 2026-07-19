@@ -4,11 +4,11 @@ import moe.qbyte.proxies.api.SideMapping;
 import moe.qbyte.proxies.api.filtering.IConfigurableFilter;
 import moe.qbyte.proxies.common.blockentities.GenericCapabilityProxyBlockEntity;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.item.ItemResource;
 import net.neoforged.neoforge.transfer.item.ItemStacksResourceHandler;
@@ -37,16 +37,16 @@ public class FilteredCapabilityProxyBlockEntity<T extends Resource> extends Gene
     }
 
     @Override
-    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        this.filterItemHandler.deserializeNBT(registries, tag.getCompound("filter"));
-        this.filter.getFilterSettings().fromNumber(tag.getByte("filter_settings"));
-        super.loadAdditional(tag, registries);
+    protected void loadAdditional(ValueInput input) {
+        this.filterItemHandler.deserialize(input.childOrEmpty("filter"));
+        this.filter.getFilterSettings().fromNumber(input.getByteOr("filter_settings", (byte) 0));
+        super.loadAdditional(input);
     }
 
     @Override
-    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        tag.put("filter", filterItemHandler.serializeNBT(registries));
-        tag.putByte("filter_settings", filter.getFilterSettings().toNumber());
-        super.saveAdditional(tag, registries);
+    protected void saveAdditional(ValueOutput output) {
+        this.filterItemHandler.serialize(output.child("filter"));
+        output.putByte("filter_settings", filter.getFilterSettings().toNumber());
+        super.saveAdditional(output);
     }
 }
