@@ -54,14 +54,15 @@ repositories {
 
 dependencies {
     // Dev-runtime test mods for the item/fluid/energy proxies, not shipped.
-    // FastPipes: simple item/fluid pipes (replaces Pipez, which has no
-    // 1.21.11 build yet).
+    // Pipez: item/fluid/energy pipes (back on Pipez now that it has a
+    // 1.21.11 build; FastPipes 2.0.1 crashes rendering fluid pipes - its
+    // renderer still uses the pre-1.21.9 atlas id - and was suspected of
+    // voiding items on rejected inserts).
     // Fluid endpoints come from vanilla cauldrons (NeoForge exposes a
     // fluid handler on them), so no tank mod is needed.
-    // Pinned by Modrinth version id: the plain version number 2.0.1 is
-    // ambiguous (one file per MC version) and resolves to the wrong game
-    // version. pR7m3bTK is fastpipes-1.21.11-2.0.1.jar.
-    runtimeOnly 'maven.modrinth:fast-pipes:pR7m3bTK'
+    // Pinned by Modrinth version id (plain version numbers are ambiguous
+    // across game versions): BZhymaHs is pipez-neoforge-1.21.11-1.2.31.jar.
+    runtimeOnly 'maven.modrinth:pipez:BZhymaHs'
     // Jade (in-world block/energy overlay) as a dev debugging tool.
     // LDFqgwEA is Jade-1.21.11-NeoForge-21.1.7.jar (id-pinned, see above).
     runtimeOnly 'maven.modrinth:jade:LDFqgwEA'
