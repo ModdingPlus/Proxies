@@ -3,15 +3,9 @@
   "category": "redstone",
   "group": "proxies:merger_energy_proxy",
   "key": {
-    "#": {
-      "tag": "minecraft:planks"
-    },
-    "F": {
-      "tag": "minecraft:fences"
-    },
-    "G": {
-      "tag": "c:ingots/gold"
-    }
+    "#": "#minecraft:planks",
+    "F": "#minecraft:fences",
+    "G": "#c:ingots/gold"
   },
   "pattern": [
     "#F#",

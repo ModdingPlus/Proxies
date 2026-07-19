@@ -3,15 +3,9 @@
   "category": "redstone",
   "group": "proxies:merger_item_proxy",
   "key": {
-    "#": {
-      "tag": "minecraft:planks"
-    },
-    "F": {
-      "tag": "minecraft:fences"
-    },
-    "H": {
-      "item": "minecraft:hopper"
-    }
+    "#": "#minecraft:planks",
+    "F": "#minecraft:fences",
+    "H": "minecraft:hopper"
   },
   "pattern": [
     "#F#",

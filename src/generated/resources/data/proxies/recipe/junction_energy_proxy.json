@@ -3,12 +3,8 @@
   "category": "redstone",
   "group": "proxies:junction_energy_proxy",
   "key": {
-    "#": {
-      "tag": "minecraft:planks"
-    },
-    "G": {
-      "tag": "c:ingots/gold"
-    }
+    "#": "#minecraft:planks",
+    "G": "#c:ingots/gold"
   },
   "pattern": [
     "#G#",

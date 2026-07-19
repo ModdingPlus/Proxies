@@ -3,9 +3,7 @@
   "category": "redstone",
   "group": "proxies:junction_fluid_proxy",
   "ingredients": [
-    {
-      "item": "proxies:sided_junction_fluid_proxy"
-    }
+    "proxies:sided_junction_fluid_proxy"
   ],
   "result": {
     "count": 1,

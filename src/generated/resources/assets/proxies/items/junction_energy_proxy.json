@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "proxies:block/junction_energy_proxy"
+  }
+}

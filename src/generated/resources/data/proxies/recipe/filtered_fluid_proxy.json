@@ -3,12 +3,8 @@
   "category": "redstone",
   "group": "proxies:filtered_fluid_proxy",
   "ingredients": [
-    {
-      "item": "proxies:fluid_proxy"
-    },
-    {
-      "item": "minecraft:comparator"
-    }
+    "proxies:fluid_proxy",
+    "minecraft:comparator"
   ],
   "result": {
     "count": 1,

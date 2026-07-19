@@ -3,12 +3,8 @@
   "category": "redstone",
   "group": "proxies:nullsided_item_proxy",
   "ingredients": [
-    {
-      "item": "proxies:sided_item_proxy"
-    },
-    {
-      "tag": "c:ender_pearls"
-    }
+    "proxies:sided_item_proxy",
+    "#c:ender_pearls"
   ],
   "result": {
     "count": 1,

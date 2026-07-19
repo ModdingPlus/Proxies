@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "proxies:block/sided_junction_fluid_proxy"
+  }
+}

@@ -3,12 +3,8 @@
   "category": "redstone",
   "group": "proxies:junction_fluid_proxy",
   "key": {
-    "#": {
-      "tag": "minecraft:planks"
-    },
-    "B": {
-      "item": "minecraft:bucket"
-    }
+    "#": "#minecraft:planks",
+    "B": "minecraft:bucket"
   },
   "pattern": [
     "#B#",

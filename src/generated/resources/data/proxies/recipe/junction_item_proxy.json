@@ -3,12 +3,8 @@
   "category": "redstone",
   "group": "proxies:junction_item_proxy",
   "key": {
-    "#": {
-      "tag": "minecraft:planks"
-    },
-    "H": {
-      "item": "minecraft:hopper"
-    }
+    "#": "#minecraft:planks",
+    "H": "minecraft:hopper"
   },
   "pattern": [
     "#H#",

@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "proxies:block/nullsided_item_proxy"
+  }
+}

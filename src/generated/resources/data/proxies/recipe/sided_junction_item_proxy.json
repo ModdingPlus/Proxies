@@ -3,9 +3,7 @@
   "category": "redstone",
   "group": "proxies:sided_junction_item_proxy",
   "ingredients": [
-    {
-      "item": "proxies:junction_item_proxy"
-    }
+    "proxies:junction_item_proxy"
   ],
   "result": {
     "count": 1,
