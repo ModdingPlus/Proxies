@@ -14,6 +14,7 @@ import net.neoforged.neoforge.transfer.item.ItemResource;
 import net.neoforged.neoforge.transfer.item.ItemStacksResourceHandler;
 import net.neoforged.neoforge.transfer.resource.Resource;
 
+import java.util.Optional;
 import java.util.function.Function;
 
 public class FilteredCapabilityProxyBlockEntity<T extends Resource> extends GenericCapabilityProxyBlockEntity {
@@ -38,7 +39,24 @@ public class FilteredCapabilityProxyBlockEntity<T extends Resource> extends Gene
 
     @Override
     protected void loadAdditional(ValueInput input) {
-        this.filterItemHandler.deserialize(input.childOrEmpty("filter"));
+        ValueInput filterInput = input.childOrEmpty("filter");
+        Optional<ValueInput.ValueInputList> legacyItems = filterInput.childrenList("Items");
+        if (legacyItems.isPresent()) {
+            // 1.21.1 worlds: the old ItemStackHandler layout {Items: [{Slot, id, count,
+            // components}], Size}. Vanilla's fixers pass modded block entity data through
+            // untouched, so this is migrated by hand; a stack whose components changed
+            // shape since 1.21.1 fails to decode and leaves its slot empty.
+            for (ValueInput entry : legacyItems.get()) {
+                int slot = entry.getIntOr("Slot", -1);
+                if (slot < 0 || slot >= this.filterItemHandler.size())
+                    continue;
+                entry.read(ItemStack.MAP_CODEC)
+                        .filter(stack -> !stack.isEmpty())
+                        .ifPresent(stack -> this.filterItemHandler.set(slot, ItemResource.of(stack), stack.getCount()));
+            }
+        } else {
+            this.filterItemHandler.deserialize(filterInput);
+        }
         this.filter.getFilterSettings().fromNumber(input.getByteOr("filter_settings", (byte) 0));
         super.loadAdditional(input);
     }
