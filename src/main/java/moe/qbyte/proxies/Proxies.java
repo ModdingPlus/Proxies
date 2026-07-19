@@ -7,10 +7,9 @@ import moe.qbyte.proxies.common.items.ModCreativeTabs;
 import moe.qbyte.proxies.common.items.ModItems;
 import moe.qbyte.proxies.common.menus.ModMenus;
 import moe.qbyte.proxies.configuration.ServerConfiguration;
-import moe.qbyte.proxies.data.ModBlockStatesProvider;
 import moe.qbyte.proxies.data.ModBlockTagsProvider;
-import moe.qbyte.proxies.data.ModItemModelProvider;
 import moe.qbyte.proxies.data.ModItemTagsProvider;
+import moe.qbyte.proxies.data.ModModelProvider;
 import moe.qbyte.proxies.data.ModRecipeProvider;
 import moe.qbyte.proxies.data.loot.ModBlockLootTables;
 import net.minecraft.core.Direction;
@@ -27,7 +26,6 @@ import net.neoforged.fml.config.ModConfig;
 import net.neoforged.neoforge.capabilities.BlockCapability;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
-import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
 
 import java.util.List;
@@ -52,21 +50,21 @@ public class Proxies {
         modBus.addListener(this::dataGen);
     }
 
-    private void dataGen(GatherDataEvent event) {
+    // the client data run has access to both asset and data generation, so a
+    // single GatherDataEvent.Client listener covers every provider (the old
+    // includeClient/includeServer toggles are gone with the datagen split)
+    private void dataGen(GatherDataEvent.Client event) {
         DataGenerator generator = event.getGenerator();
         PackOutput packOutput = generator.getPackOutput();
         CompletableFuture<HolderLookup.Provider> lookupProvider = event.getLookupProvider();
-        ExistingFileHelper existingFileHelper = event.getExistingFileHelper();
 
-        generator.addProvider(event.includeServer(), new ModRecipeProvider(packOutput, lookupProvider));
-        ModBlockTagsProvider blockTagsProvider = new ModBlockTagsProvider(packOutput, lookupProvider, existingFileHelper);
-        generator.addProvider(event.includeServer(), blockTagsProvider);
-        generator.addProvider(event.includeServer(), new ModItemTagsProvider(packOutput, lookupProvider, blockTagsProvider.contentsGetter(), existingFileHelper));
-        generator.addProvider(event.includeServer(), new LootTableProvider(packOutput, Set.of(),
+        generator.addProvider(true, new ModRecipeProvider.Runner(packOutput, lookupProvider));
+        generator.addProvider(true, new ModBlockTagsProvider(packOutput, lookupProvider));
+        generator.addProvider(true, new ModItemTagsProvider(packOutput, lookupProvider));
+        generator.addProvider(true, new LootTableProvider(packOutput, Set.of(),
                 List.of(new LootTableProvider.SubProviderEntry(ModBlockLootTables::new, LootContextParamSets.BLOCK)), lookupProvider));
 
-        generator.addProvider(event.includeClient(), new ModBlockStatesProvider(packOutput, existingFileHelper));
-        generator.addProvider(event.includeClient(), new ModItemModelProvider(packOutput, existingFileHelper));
+        generator.addProvider(true, new ModModelProvider(packOutput));
     }
 
     private void registerCapabilities(RegisterCapabilitiesEvent event) {

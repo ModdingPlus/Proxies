@@ -85,8 +85,10 @@ neoForge {
             server()
             programArgument '--nogui'
         }
-        data {
-            data()
+        // the data run type split into clientData/serverData in 21.4; the
+        // client run generates everything (assets and data) for this mod
+        clientData {
+            clientData()
             programArguments.addAll '--mod', 'proxies', '--all',
                     '--output', file('src/generated/resources/').absolutePath,
                     '--existing', file('src/main/resources/').absolutePath

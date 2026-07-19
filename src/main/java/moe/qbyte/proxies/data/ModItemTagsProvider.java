@@ -1,37 +1,42 @@
 package moe.qbyte.proxies.data;
 
 import moe.qbyte.proxies.Proxies;
-import moe.qbyte.proxies.common.blocks.ModBlockTags;
 import moe.qbyte.proxies.common.items.ModItemTags;
+import moe.qbyte.proxies.common.items.ModItems;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
-import net.minecraft.data.tags.ItemTagsProvider;
-import net.minecraft.data.tags.TagsProvider;
-import net.minecraft.world.level.block.Block;
-import net.neoforged.neoforge.common.data.ExistingFileHelper;
+import net.neoforged.neoforge.common.data.ItemTagsProvider;
 
-import javax.annotation.Nullable;
 import java.util.concurrent.CompletableFuture;
 
 public class ModItemTagsProvider extends ItemTagsProvider {
 
-   public ModItemTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider, CompletableFuture<TagsProvider.TagLookup<Block>> blockTags, @Nullable ExistingFileHelper existingFileHelper) {
-      super(output, lookupProvider, blockTags, Proxies.MODID, existingFileHelper);
+   public ModItemTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
+      super(output, lookupProvider, Proxies.MODID);
    }
 
    @Override
    protected void addTags(HolderLookup.Provider provider) {
-      this.copy(ModBlockTags.PROXIES, ModItemTags.PROXIES);
+      // the block-to-item tag copy helper is gone; the item tags mirror the
+      // block tags via the parallel ModItems entries instead
+      this.tag(ModItemTags.PROXIES).add(
+              ModItems.ITEM_PROXY.get(), ModItems.SIDED_ITEM_PROXY.get(), ModItems.NULLSIDED_ITEM_PROXY.get(), ModItems.JUNCTION_ITEM_PROXY.get(), ModItems.SIDED_JUNCTION_ITEM_PROXY.get(), ModItems.FILTERED_ITEM_PROXY.get(), ModItems.MERGER_ITEM_PROXY.get(),
+              ModItems.FLUID_PROXY.get(), ModItems.SIDED_FLUID_PROXY.get(), ModItems.NULLSIDED_FLUID_PROXY.get(), ModItems.JUNCTION_FLUID_PROXY.get(), ModItems.SIDED_JUNCTION_FLUID_PROXY.get(), ModItems.FILTERED_FLUID_PROXY.get(), ModItems.MERGER_FLUID_PROXY.get(),
+              ModItems.ENERGY_PROXY.get(), ModItems.JUNCTION_ENERGY_PROXY.get(), ModItems.MERGER_ENERGY_PROXY.get());
 
-      this.copy(ModBlockTags.ITEM_PROXIES, ModItemTags.ITEM_PROXIES);
-      this.copy(ModBlockTags.FLUID_PROXIES, ModItemTags.FLUID_PROXIES);
-      this.copy(ModBlockTags.ENERGY_PROXIES, ModItemTags.ENERGY_PROXIES);
+      this.tag(ModItemTags.ITEM_PROXIES).add(ModItems.ITEM_PROXY.get(), ModItems.SIDED_ITEM_PROXY.get(), ModItems.NULLSIDED_ITEM_PROXY.get(), ModItems.JUNCTION_ITEM_PROXY.get(), ModItems.FILTERED_ITEM_PROXY.get(), ModItems.MERGER_ITEM_PROXY.get());
+      this.tag(ModItemTags.FLUID_PROXIES).add(ModItems.FLUID_PROXY.get(), ModItems.SIDED_FLUID_PROXY.get(), ModItems.NULLSIDED_FLUID_PROXY.get(), ModItems.JUNCTION_FLUID_PROXY.get(), ModItems.FILTERED_FLUID_PROXY.get(), ModItems.MERGER_FLUID_PROXY.get());
+      this.tag(ModItemTags.ENERGY_PROXIES).add(ModItems.ENERGY_PROXY.get(), ModItems.JUNCTION_ENERGY_PROXY.get(), ModItems.MERGER_ENERGY_PROXY.get());
 
-      this.copy(ModBlockTags.REGULAR_PROXIES, ModItemTags.REGULAR_PROXIES);
-      this.copy(ModBlockTags.SIDED_PROXIES, ModItemTags.SIDED_PROXIES);
-      this.copy(ModBlockTags.NULLSIDED_PROXIES, ModItemTags.NULLSIDED_PROXIES);
-      this.copy(ModBlockTags.JUNCTION_PROXIES, ModItemTags.JUNCTION_PROXIES);
-      this.copy(ModBlockTags.FILTERED_PROXIES, ModItemTags.FILTERED_PROXIES);
-      this.copy(ModBlockTags.MERGER_PROXIES, ModItemTags.MERGER_PROXIES);
+      this.tag(ModItemTags.REGULAR_PROXIES).add(ModItems.ITEM_PROXY.get(), ModItems.FLUID_PROXY.get(), ModItems.ENERGY_PROXY.get());
+      this.tag(ModItemTags.SIDED_PROXIES).add(
+              ModItems.SIDED_ITEM_PROXY.get(), ModItems.SIDED_FLUID_PROXY.get(),
+              ModItems.SIDED_JUNCTION_ITEM_PROXY.get(), ModItems.SIDED_JUNCTION_FLUID_PROXY.get());
+      this.tag(ModItemTags.NULLSIDED_PROXIES).add(ModItems.NULLSIDED_ITEM_PROXY.get(), ModItems.NULLSIDED_FLUID_PROXY.get());
+      this.tag(ModItemTags.JUNCTION_PROXIES).add(
+              ModItems.JUNCTION_ITEM_PROXY.get(), ModItems.JUNCTION_FLUID_PROXY.get(), ModItems.JUNCTION_ENERGY_PROXY.get(),
+              ModItems.SIDED_JUNCTION_ITEM_PROXY.get(), ModItems.SIDED_JUNCTION_FLUID_PROXY.get());
+      this.tag(ModItemTags.FILTERED_PROXIES).add(ModItems.FILTERED_ITEM_PROXY.get(), ModItems.FILTERED_FLUID_PROXY.get());
+      this.tag(ModItemTags.MERGER_PROXIES).add(ModItems.MERGER_ITEM_PROXY.get(), ModItems.MERGER_FLUID_PROXY.get(), ModItems.MERGER_ENERGY_PROXY.get());
    }
 }
