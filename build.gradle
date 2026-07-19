@@ -53,14 +53,17 @@ repositories {
 }
 
 dependencies {
-    // Dev-runtime test mods for the fluid/energy proxies, not shipped.
-    // Pipez: dead simple item/fluid/energy pipes (wrench toggles extract).
-    // Powah: simple FE endpoints (creative energy cell, cables, batteries).
+    // Dev-runtime test mods for the item/fluid/energy proxies, not shipped.
+    // FastPipes: simple item/fluid pipes (replaces Pipez, which has no
+    // 1.21.11 build yet).
     // Fluid endpoints come from vanilla cauldrons (NeoForge exposes a
     // fluid handler on them), so no tank mod is needed.
-    // TODO(1.21.11): re-pin once 1.21.11 builds of these are published;
-    // the file ids below are 1.21.1 builds and crash newer dev runs.
-    // runtimeOnly 'curse.maven:pipez-443900:8351631'
+    // Pinned by Modrinth version id: the plain version number 2.0.1 is
+    // ambiguous (one file per MC version) and resolves to the wrong game
+    // version. pR7m3bTK is fastpipes-1.21.11-2.0.1.jar.
+    runtimeOnly 'maven.modrinth:fast-pipes:pR7m3bTK'
+    // TODO(1.21.11): still needs an energy test mod; Powah and its libs
+    // below have no 1.21.11 builds yet (the file ids are 1.21.1 builds).
     // runtimeOnly 'curse.maven:powah-rearchitected-633483:8011715'
     // runtimeOnly 'curse.maven:cloth-config-348521:5729127'
     // runtimeOnly 'curse.maven:guideme-1173950:8129788'
