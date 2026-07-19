@@ -62,6 +62,9 @@ dependencies {
     // ambiguous (one file per MC version) and resolves to the wrong game
     // version. pR7m3bTK is fastpipes-1.21.11-2.0.1.jar.
     runtimeOnly 'maven.modrinth:fast-pipes:pR7m3bTK'
+    // Jade (in-world block/energy overlay) as a dev debugging tool.
+    // LDFqgwEA is Jade-1.21.11-NeoForge-21.1.7.jar (id-pinned, see above).
+    runtimeOnly 'maven.modrinth:jade:LDFqgwEA'
     // Miliwatt (../Miliwatt): our own tiny FE test mod (creative generator,
     // battery, electric furnace). Run `./gradlew jar` over there after
     // changing it; an empty tree just means the mod is absent from dev runs.
