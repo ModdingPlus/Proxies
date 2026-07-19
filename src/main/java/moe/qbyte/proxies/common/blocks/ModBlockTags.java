@@ -2,7 +2,7 @@ package moe.qbyte.proxies.common.blocks;
 
 import moe.qbyte.proxies.Proxies;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.block.Block;
 
@@ -20,6 +20,6 @@ public class ModBlockTags {
     public static final TagKey<Block> MERGER_PROXIES = tag("merger_proxies");
 
     private static TagKey<Block> tag(String name) {
-        return TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath(Proxies.MODID, name));
+        return TagKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(Proxies.MODID, name));
     }
 }

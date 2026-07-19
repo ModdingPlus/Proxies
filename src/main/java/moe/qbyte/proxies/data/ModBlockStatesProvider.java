@@ -4,7 +4,7 @@ import moe.qbyte.proxies.Proxies;
 import moe.qbyte.proxies.common.blocks.ModBlocks;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.PackOutput;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.client.model.generators.BlockModelBuilder;
 import net.neoforged.neoforge.client.model.generators.BlockStateProvider;
@@ -44,10 +44,10 @@ public class ModBlockStatesProvider extends BlockStateProvider {
     }
 
     public BlockModelBuilder simpleCubeBottomTop(Block block){
-        ResourceLocation registryName = BuiltInRegistries.BLOCK.getKey(block);
+        Identifier registryName = BuiltInRegistries.BLOCK.getKey(block);
         return this.models().cubeBottomTop(registryName.getPath(),
-                ResourceLocation.fromNamespaceAndPath(registryName.getNamespace(), "block/" + registryName.getPath() + "_side"),
-                ResourceLocation.fromNamespaceAndPath(registryName.getNamespace(), "block/" + registryName.getPath() + "_bottom"),
-                ResourceLocation.fromNamespaceAndPath(registryName.getNamespace(), "block/" + registryName.getPath() + "_top"));
+                Identifier.fromNamespaceAndPath(registryName.getNamespace(), "block/" + registryName.getPath() + "_side"),
+                Identifier.fromNamespaceAndPath(registryName.getNamespace(), "block/" + registryName.getPath() + "_bottom"),
+                Identifier.fromNamespaceAndPath(registryName.getNamespace(), "block/" + registryName.getPath() + "_top"));
     }
 }

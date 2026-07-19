@@ -9,13 +9,13 @@ import moe.qbyte.proxies.common.menus.FilteredCapabilityProxyMenu;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
 
 public class FilteredItemProxyScreen extends AbstractContainerScreen<FilteredCapabilityProxyMenu> {
 
-    private static final ResourceLocation GUI = ResourceLocation.fromNamespaceAndPath(Proxies.MODID, "textures/gui/container/filtered_capability_proxy.png");
-    private static final ResourceLocation GUI_FLUID = ResourceLocation.fromNamespaceAndPath(Proxies.MODID, "textures/gui/container/filtered_fluid_proxy.png");
+    private static final Identifier GUI = Identifier.fromNamespaceAndPath(Proxies.MODID, "textures/gui/container/filtered_capability_proxy.png");
+    private static final Identifier GUI_FLUID = Identifier.fromNamespaceAndPath(Proxies.MODID, "textures/gui/container/filtered_fluid_proxy.png");
 
     public FilteredItemProxyScreen(FilteredCapabilityProxyMenu menu, Inventory inv, Component name) {
         super(menu, inv, name);
@@ -51,7 +51,7 @@ public class FilteredItemProxyScreen extends AbstractContainerScreen<FilteredCap
 
     @Override
     protected void renderBg(GuiGraphics guiGraphics, float partialTick, int mouseX, int mouseY) {
-        ResourceLocation texture = this.menu.getBlockEntity() instanceof FilteredFluidProxyBlockEntity ? GUI_FLUID : GUI;
+        Identifier texture = this.menu.getBlockEntity() instanceof FilteredFluidProxyBlockEntity ? GUI_FLUID : GUI;
         guiGraphics.blit(texture, this.leftPos, this.topPos, 0, 0, this.imageWidth, this.imageHeight);
     }
 }

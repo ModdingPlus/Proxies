@@ -4,7 +4,7 @@ import moe.qbyte.proxies.Proxies;
 import moe.qbyte.proxies.common.blocks.ModBlocks;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.PackOutput;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.client.model.generators.ItemModelProvider;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
@@ -38,8 +38,8 @@ public class ModItemModelProvider extends ItemModelProvider {
     }
 
     public void withExistingParentBlock(Block block){
-        ResourceLocation registryName = BuiltInRegistries.BLOCK.getKey(block);
+        Identifier registryName = BuiltInRegistries.BLOCK.getKey(block);
         this.withExistingParent(registryName.getPath(),
-                ResourceLocation.fromNamespaceAndPath(registryName.getNamespace(), "block/" + registryName.getPath()));
+                Identifier.fromNamespaceAndPath(registryName.getNamespace(), "block/" + registryName.getPath()));
     }
 }

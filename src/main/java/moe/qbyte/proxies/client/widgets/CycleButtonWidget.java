@@ -4,12 +4,12 @@ import moe.qbyte.proxies.Proxies;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 public class CycleButtonWidget extends Button {
-    public static final ResourceLocation COMMON_ATLAS_LOCATION = ResourceLocation.fromNamespaceAndPath(Proxies.MODID, "textures/gui/common_atlas.png");
+    public static final Identifier COMMON_ATLAS_LOCATION = Identifier.fromNamespaceAndPath(Proxies.MODID, "textures/gui/common_atlas.png");
 
-    private ResourceLocation iconTexture = CycleButtonWidget.COMMON_ATLAS_LOCATION;
+    private Identifier iconTexture = CycleButtonWidget.COMMON_ATLAS_LOCATION;
     private int segmentIndex = 0;
     private int segmentBaseOffsetX = 0;
     private int segmentBaseOffsetY = 0;
@@ -20,12 +20,12 @@ public class CycleButtonWidget extends Button {
         super(x, y, 18, 18, title, pressedAction, DEFAULT_NARRATION);
     }
 
-    public CycleButtonWidget setTextureData(ResourceLocation iconTexture, int segmentBaseOffsetX, int segmentBaseOffsetY){
+    public CycleButtonWidget setTextureData(Identifier iconTexture, int segmentBaseOffsetX, int segmentBaseOffsetY){
         this.setTextureData(iconTexture, segmentBaseOffsetX, segmentBaseOffsetY, 16, 0);
         return this;
     }
 
-    public void setTextureData(ResourceLocation iconTexture, int segmentBaseOffsetX, int segmentBaseOffsetY, int segmentDeltaX, int segmentDeltaY){
+    public void setTextureData(Identifier iconTexture, int segmentBaseOffsetX, int segmentBaseOffsetY, int segmentDeltaX, int segmentDeltaY){
         this.iconTexture = iconTexture;
         this.segmentBaseOffsetX = segmentBaseOffsetX;
         this.segmentBaseOffsetY = segmentBaseOffsetY;
