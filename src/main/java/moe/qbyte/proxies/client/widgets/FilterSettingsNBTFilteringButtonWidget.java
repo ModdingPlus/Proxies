@@ -21,9 +21,9 @@ public class FilterSettingsNBTFilteringButtonWidget extends CycleButtonWidget {
     }
 
     @Override
-    protected void renderWidget(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
+    protected void renderContents(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
         this.setTooltip(Tooltip.create(this.filterSettings.isIgnoreNBT()? TOOLTIP_IGNORE_NBT : TOOLTIP_MATCH_NBT));
-        super.renderWidget(guiGraphics, mouseX, mouseY, partialTick);
+        super.renderContents(guiGraphics, mouseX, mouseY, partialTick);
     }
 
     @Override

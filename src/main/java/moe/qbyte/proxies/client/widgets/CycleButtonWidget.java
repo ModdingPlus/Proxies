@@ -42,7 +42,7 @@ public class CycleButtonWidget extends Button {
     }
 
     @Override
-    protected void renderWidget(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
+    protected void renderContents(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
         // button frame from the shared atlas; rows match the old vanilla
         // disabled/normal/hovered strip layout
         int row = !this.active ? 0 : (this.isHoveredOrFocused() ? 2 : 1);
