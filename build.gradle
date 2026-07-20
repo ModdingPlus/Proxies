@@ -169,10 +169,8 @@ publishMods {
     modrinth {
         accessToken = providers.environmentVariable('MODRINTH_TOKEN')
                 .orElse(providers.gradleProperty('MODRINTH_TOKEN'))
-        // TODO: replace the slug with the base62 project ID ("Copy ID" on the
-        // project page); the project is still a private draft, so the ID could
-        // not be looked up via the public API.
-        projectId = 'qb-proxies'
+        // base62 project ID (Modrinth project page -> "Copy ID")
+        projectId = 'U77JgHSm'
         minecraftVersions.add(minecraft_version)
         file = modJar
         modLoaders.add('neoforge')
