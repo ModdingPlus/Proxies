@@ -18,12 +18,22 @@ public enum SideMapping {
             case NULLSIDED:
                 return new MappedSide(facing, null, 0);
             case JUNCTION:
+                // a junction forwards a sided access straight to the opposite
+                // side; a sideless (null) query has no direction to forward
+                // through, so it resolves to nothing rather than dereferencing null
+                if (actualSide == null)
+                    return MappedSide.none();
                 return new MappedSide(actualSide.getOpposite(), actualSide, actualSide);
             case SIDED_JUNCTION:
+                if (actualSide == null)
+                    return MappedSide.none();
                 return new MappedSide(actualSide.getOpposite(), accessedSide, accessedSide, actualSide);
             case REGULAR:
             default:
-                //noinspection ConstantConditions
+                // regular proxies always carry FACING, but guard anyway so a
+                // sideless query can never NPE here either
+                if (facing == null)
+                    return MappedSide.none();
                 return new MappedSide(facing, facing.getOpposite(), 0);
         }
     }
@@ -32,6 +42,16 @@ public enum SideMapping {
         private final Direction traversalDirection;
         private final Direction accessDirection;
         private final int cachingKey;
+
+        /**
+         * A mapping that resolves to no target (null traversal). Its caching key
+         * is -1, which {@link #directionsToNumber} can never return (ordinals are
+         * non-negative), so the cached empty pointer never collides with a real
+         * sided mapping - in particular a junction's key 0 for the DOWN face.
+         */
+        public static MappedSide none() {
+            return new MappedSide(null, null, -1);
+        }
 
         public MappedSide(Direction traversalDirection, Direction accessDirection, int cachingKey) {
             this.traversalDirection = traversalDirection;
