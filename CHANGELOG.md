@@ -1,3 +1,7 @@
+# 1.0.1
+
+- Fixed a crash when caused by accessing a junction on the null side.
+
 # 1.0.0
 
 Full port to Minecraft 1.21.1 on NeoForge.
